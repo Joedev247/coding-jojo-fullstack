@@ -54,6 +54,18 @@ import { formatCourseDuration } from "../../utils/formatters";
 import Link from "next/link";
 import PopularTopics from "./popular-topics";
 import FAQSection from "./FAQs";
+import FeaturedCoursesSection from "./featured-courses";
+import { WhyChooseUsSection } from "./WhyChooseUs";
+import MeetInstructorsSection from "./meet-instructors";
+import TrustedPartnersSection from "./trusted-partners";
+import TrustedByCompanies from "./trustedByCompanies";
+import OnlineLearningSection from "./online-learning-section";
+import AboutCodingJojo from "./about-coding-jojo";
+import NewsAndBlogsSection from "./news-and-blogs";
+import TutorCoursesBanner from "./tutor-courses-banner";
+import About from "./about";
+import TestimonialsSection from "./student-testimonials";
+import BookingAppointmentSection from "./booking-appointment";
 
 // Types
 interface Course {
@@ -183,7 +195,7 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
       author: "Emily Rodriguez",
       quote: "Amazing platform! The project-based learning approach really helped me understand complex concepts quickly.",
       initial: "E",
-      avatarColor: "from-green-500 to-emerald-500",
+      avatarColor: "from-green-500 to-blue-500",
       timeAgo: "3 days ago",
       skillLevel: "Intermediate",
       completedCourses: 8,
@@ -392,7 +404,7 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
       mounted &&
       isAuthenticated &&
       user &&
-      searchParams.get("welcome") === "true"
+      (searchParams?.get("welcome") === "true")
     ) {
       const welcomeMessage =
         (user as any).authProvider === "google"
@@ -623,34 +635,37 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
     <div className="min-h-screen bg-white">
       {/* Hero Section - Unique Purple & Gradient Design - Full Screen Fit */}
       <div className="relative h-screen max-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 overflow-hidden">
-        {/* Animated Mesh Gradient Background */}
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80"
-            alt="Team collaboration and learning"
-            fill
-            className="object-cover opacity-20"
-            priority
-          />
-          {/* Vibrant Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/95 via-gray-800/90 to-gray-700/95"></div>
-        </div>
+        {/* Clean Background Image from Unsplash */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80"
+          alt="Students learning together in modern classroom"
+          fill
+          className="object-cover"
+          priority
+        />
+        {/* Dark Overlay for better text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-800/85 to-slate-900/90"></div>
+      </div>
 
-        {/* Unique Geometric Pattern Overlay */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'80\' height=\'80\' viewBox=\'0 0 80 80\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.6\'%3E%3Cpath d=\'M0 0h40v40H0V0zm40 40h40v40H40V40z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
-          }}></div>
-        </div>
 
-        {/* Smooth Curved Bottom Border - Different Shape - Extended to Middle */}
-        <div className="absolute bottom-0 left-0 right-0 h-1/2 ">
-          <svg className="w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 0C360 120 720 120 1080 60C1200 30 1320 0 1440 0V400H0V0Z" fill="white"/>
-            <path d="M0 40C360 160 720 160 1080 100C1200 70 1320 40 1440 40V400H0V40Z" fill="#22033fff" fillOpacity="0.2"/>
-            <path d="M0 80C360 200 720 200 1080 140C1200 110 1320 80 1440 80V400H0V80Z" fill="slates" fillOpacity="0.1"/>
-          </svg>
-        </div>
+             {/* Background Pattern Overlay */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0" style={{
+          backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
+        }}></div>
+      </div>
+
+ {/* Wavy Bottom Border - Matching Instructor Page */}
+ <div className="absolute bottom-0 left-0 right-0 h-1/2">
+        <svg className="w-full h-full" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path className="h-12" d="M0 0C240 80 480 80 720 40C960 0 1200 0 1440 40V120H0V0Z" fill="white"/>
+          <path d="M0 40C360 160 720 160 1080 100C1200 70 1320 40 1440 40V400H0V40Z" fill="#22033fff" fillOpacity="0.2"/>
+          <path d="M0 20C240 100 480 100 720 60C960 20 1200 20 1440 60V120H0V20Z" fill="slates" fillOpacity="0.1"/>
+        </svg>
+      </div>
+
+       
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 h-full flex flex-col justify-center py-8">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
@@ -658,16 +673,17 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
             {/* Left Content */}
             <div className="space-y-4 text-white">
               {/* Unique Badge with Icon */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full shadow-xl border border-white/20">
-                <Trophy className="w-3.5 h-3.5 text-yellow-300" />
-                <span className="text-white font-bold text-xs">CONTINUE YOUR JOURNEY</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-red-50 border border-red-200 rounded-full">
+              <Trophy className="w-3.5 h-3.5 text-red-500" />
+              <span className="text-red-600 font-semibold text-xs uppercase tracking-wide">
+              CONTINUE YOUR JOURNEY</span>
               </div>
 
               <h1 className="text-4xl lg:text-5xl xl:text-6sxl font-bold text-white leading-tight">
                 Welcome Back!
               </h1>
-              <p className="text-lg lg:text-3xl text-purple-100 font-semibold">
-                {getGreeting()}, <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-pink-300">{user?.name || 'Learner'}</span>!
+              <p className="text-lg lg:text-3xl text-blue-100 font-semibold">
+                {getGreeting()}, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-300">{user?.name || 'Learner'}</span>!
               </p>
               <p className="text-purple-100 text-lg lg:text-lg max-w-xl leading-relaxed">
                 Continue exploring thousands of courses and master the skills that matter most. Your next breakthrough is just one lesson away!
@@ -731,7 +747,7 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
           {/* Stats Bar - Compact Glassmorphism Cards */}
           <div className="grid grid-cols-4 mt-15 gap-3 mt-8">
             {[
-              { label: 'Completed', value: '0', icon: CheckCircle, gradient: 'from-green-400 to-emerald-500' },
+              { label: 'Completed', value: '0', icon: CheckCircle, gradient: 'from-green-400 to-blue-500' },
               { label: 'In Progress', value: '0', icon: BookOpen, gradient: 'from-cyan-400 to-blue-500' },
               { label: 'Hours Learned', value: '0', icon: Clock, gradient: 'from-purple-400 to-pink-500' },
               { label: 'Avg Score', value: '0%', icon: Target, gradient: 'from-orange-400 to-red-500' }
@@ -760,6 +776,20 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
 
       {/* Main Content */}
       <div >
+
+                         {/* About Section */}
+                         <div className="mb-16">
+          <About />
+        </div>
+
+                        <PopularCoursesSection/>
+
+
+                              {/* Booking Appointment Section */}
+        <div className="mb-16">
+          <BookingAppointmentSection />
+        </div>
+
         
         {/* Recommended for You */}
         <section className="mb-10 max-w-7xl mx-auto py-8">
@@ -928,6 +958,9 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
           </div>
         </section>
 
+        <PopularTopics/>
+
+
         {/* Featured Courses */}
         <section className="mb-10 max-w-7xl mx-auto py-8">
           <div className="flex items-center justify-between mb-6">
@@ -1094,6 +1127,12 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
             ))}
           </div>
         </section>
+
+        
+        {/* Why Choose Us Section */}
+        <div className="mb-16">
+          <WhyChooseUsSection />
+        </div>
 
         {/* Trending Now */}
         <section className="mb-10 max-w-7xl mx-auto py-8">
@@ -1262,7 +1301,10 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
           </div>
         </section>
 
-        <PopularCoursesSection/>  
+         {/* Meet Instructors Section */}
+        <div className="mb-16">
+          <MeetInstructorsSection />
+        </div>
 
         {/* New Courses */}
         <section className="mb-10 max-w-7xl mx-auto py-8">
@@ -1431,10 +1473,36 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
           </div>
         </section>
 
-                <PopularTopics/>
+        {/* Trusted By Companies Section */}
+        <div className="mb-16">
+          <TrustedByCompanies />
+        </div>
+        
 
+        {/* Online Learning Section */}
+        <div className="mb-16">
+          <OnlineLearningSection />
+        </div>
 
-              <PricingPlanSection />
+        {/* Student Testimonials Section */}
+        <div className="mb-16">
+          <TestimonialsSection />
+        </div>
+       
+        {/* News and Blogs Section */}
+        <div className="mb-16">
+          <NewsAndBlogsSection />
+        </div>
+
+        {/* Tutor Courses Banner */}
+        <div className="mb-16">
+          <TutorCoursesBanner />
+        </div>
+
+        {/* Pricing Plan Section */}
+        <div className="mb-16">
+          <PricingPlanSection />
+        </div>
         {/* Call to Action */}
         <section className="text-center bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 p-8 text-white">
           <h2 className="text-2xl lg:text-3xl font-bold mb-3">Ready to Start Learning?</h2>
@@ -1454,6 +1522,7 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
                 <FAQSection/>
         
               
+
         {/* Testimonials */}
         <section className="relative py-12 md:py-16 mb-10 font-['Inter',sans-serif]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -1653,6 +1722,10 @@ export default function AuthenticatedHomepage({ searchParams, router }: { search
             </div>
           </div>
         </section>
+         {/* Trusted Partners Section */}
+         <div className="mb-16">
+          <TrustedPartnersSection />
+        </div>
 
       </div>
     </div> 
